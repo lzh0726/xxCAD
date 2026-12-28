@@ -1,0 +1,40 @@
+name: xxcad
+services:
+  platform:
+    image: xxcad:${CAD_RELEASE:-local}
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CAD_PORT:-8765}:8765"
+    environment:
+      CAD_DATA_DIR: /app/storage/${CAD_DATA_SLOT:-current}
+      CAD_PASSWORD: ${CAD_PASSWORD:?Set CAD_PASSWORD as the registration invitation code before deployment}
+      CAD_M01_URL: ${CAD_M01_URL:-}
+      CAD_SERVICE_TOKEN: ${CAD_SERVICE_TOKEN:-}
+    volumes:
+      - storage:/app/storage
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=2).close()"]
+      interval: 15s
+      timeout: 4s
+      retries: 3
+      start_period: 10s
+  monitor:
+    profiles: ["monitor"]
+    image: xxcad:${CAD_RELEASE:-local}
+    command: ["python", "ops/monitor.py", "--url", "http://platform:8765", "--interval", "15"]
+    restart: unless-stopped
+    read_only: true
+    depends_on:
+      platform:
+        condition: service_healthy
+volumes:
+  storage:

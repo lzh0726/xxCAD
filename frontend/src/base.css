@@ -1,0 +1,72 @@
+:root{
+  font:14px/1.5 "Inter","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --ink:#172338;--muted:#616f84;
+  --accent:#215edb;--accent-hover:#184cbd;--accent-text:#194fbd;
+  --tint:#eaf2ff;--accent-border:#9cbef9;--focus:#5085ed;--focus-ring:#215edb1c;
+  --soft:#f2f5fa;--border:#dfe6f0;--green:#21a478;
+  --danger:#b42d4a;--danger-tint:#fff0f3;
+  color:var(--ink);background:#f4f7fb;
+  accent-color:var(--accent);
+  -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ol{margin:0}
+body:has(dialog[open]),body:has(.full){overflow:hidden}
+h1,h2,h3{line-height:1.4;font-weight:650}
+h1{font-size:26px;letter-spacing:.2px}
+h2{font-size:17px}
+h3{font-size:16px}
+small{font-size:12px;color:var(--muted)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:0;border:0;background:transparent;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+button,a,summary{transition:background .16s,color .16s,border-color .16s}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg{flex-shrink:0;display:block}
+.shell{width:92%;max-width:1640px;margin:0 auto}
+.card{background:white;border:1px solid var(--border);border-radius:15px;box-shadow:0 2px 4px #151d2e03}
+.btn,.text-btn,.icon-button,.row,.dropdown a,.dropdown button,.menu summary{display:flex;align-items:center;gap:9px}
+.btn,.text-btn,.icon-button{justify-content:center;font-weight:500}
+.btn{height:40px;padding:0 17px;border-radius:9px;gap:7px;background:white;border:1px solid #dce0e5;box-shadow:0 1px 2px #141a2807;white-space:nowrap}
+.btn:hover{background:#f9fafb;border-color:#c5cad1}
+.primary{background:var(--accent);color:white;border-color:var(--accent);box-shadow:0 2px 5px #194fbd1a,inset 0 1px #fff2}
+.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.icon-button{width:34px;height:34px;border-radius:8px;color:#404954;flex-shrink:0}
+.icon-button:hover,.icon-button.chosen{background:var(--soft);color:var(--accent)}
+.text-btn{color:var(--muted);gap:6px}
+a.text-btn:hover,button.text-btn:hover{color:var(--accent)}
+.between{justify-content:space-between}
+.stack{display:flex;flex-direction:column;gap:19px}
+.menu{position:relative}
+.menu[open]{z-index:5}
+.menu summary{list-style:none;cursor:pointer;user-select:none}
+.menu summary::-webkit-details-marker{display:none}
+.dropdown{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border-radius:11px;box-shadow:0 7px 30px #14243a1c,0 1px 3px #1d2d430a;padding:5px;min-width:135px;max-width:265px;border:1px solid var(--border);max-height:230px;overflow:auto}
+.dropdown a,.dropdown button{width:100%;padding:9px 10px;text-align:left;border-radius:6px;font-size:13px;white-space:nowrap;overflow:auto}
+.dropdown a:hover,.dropdown button:hover{background:var(--soft)}
+.center,.empty{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.center{min-height:100dvh}
+.empty{padding:24px;min-height:160px;color:var(--muted);gap:12px;font-size:13px}
+.empty>svg{width:32px;height:32px;stroke-width:1.4}
+.first{min-height:420px}
+.module-icon{width:33px;height:33px;display:grid;place-items:center;background:#f1f3f6;border-radius:8px;color:#586477;flex-shrink:0}
+.module-icon.M04{color:var(--accent);background:var(--tint)}
+.module-icon.M06{color:#297ba2;background:#eaf6fd}
+.module-icon.M08{color:#8867b4;background:#f4f0fc}
+.module-icon.M07{color:#258b83;background:#eaf7f6}
+.error,.note{line-height:1.65;border-radius:8px;font-size:13px;padding:10px 13px}
+.error{color:var(--danger);background:var(--danger-tint);overflow-wrap:anywhere}
+.note{color:#646c76;background:var(--soft)}
+.main>.error{margin-bottom:18px}
+.toast{display:flex;align-items:center;gap:10px;position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:15;background:#252b32;box-shadow:0 4px 24px #0001;padding:12px 17px;border-radius:11px;font-size:13px;color:white;white-space:nowrap}
+.toast>svg{color:#64d6a9}
+.spin{animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1120px){.shell{width:95%}}
+@media(max-width:760px){
+  .shell{width:calc(100% - 32px)}
+  h1{font-size:22px}h2{font-size:16px}
+  .btn{height:38px;font-size:13px;padding-inline:13px}
+  .card{border-radius:12px}
+}
