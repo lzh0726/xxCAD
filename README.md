@@ -2,7 +2,7 @@
 
 xxCAD 用于提交 CAD 任务、跟踪工程版本、预览模型、审批和下载文件。现有代码包括 [M09 前端](frontend/)、[M10 后端](backend/) 和 [M11 本地运维](ops/)，基于 React、TypeScript、Three.js、FastAPI 与 SQLite。前端构建后由同一服务提供，本地样例流程无需 GPU。
 
-其他成员的 [M01–M08 服务目录](services/) 已预留，尚未接入实际服务。请先阅读 [协作规范](CONTRIBUTING.md)、[联调指南](docs/联调指南.md) 和 [测试说明](tests/)。
+[M01–M08 服务目录](services/) 已预留，尚未接入实际服务。请先阅读 [协作规范](CONTRIBUTING.md)、[联调指南](docs/联调指南.md) 和 [测试说明](tests/)。
 
 ## 从仓库开始
 
