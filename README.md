@@ -6,7 +6,7 @@ xxCAD 用于提交 CAD 任务、跟踪工程版本、预览模型、审批和下
 
 ## 从仓库开始
 
-Windows 需要 Git、uv、Python 3.12、Node.js 22.12+ 和 npm。请先确认有此私有仓库的读取权限。
+Windows 需要 Git、uv、Python 3.12、Node.js 22.12+ 和 npm。仓库已公开，可以直接克隆。
 
 ```powershell
 git clone https://github.com/lzh0726/xxCAD.git
